@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Teknova: tecnología para tu siguiente nivel">
+    <title>Teknova · Tecnología</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <header class="topbar"><a class="brand" id="topBrand" href="#catalogo"><span class="brand-mark chip-mark" aria-hidden="true"></span><span>tek<span
+                    class="accent">nova</span></span></a>
+        <nav><a id="catalogLink" href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a></nav>
+        <div class="header-actions"><button class="icon-btn" id="searchToggle" aria-label="Buscar">⌕</button><button
+                class="account-btn" id="accountButton">Iniciar sesión</button><button class="cart-btn"
+                id="cartButton">Carrito <span id="cartCount">0</span></button></div>
+    </header>
+    <main id="storeView">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">TECNOLOGÍA QUE TE MUEVE</p>
+                <h1>El futuro está<br><span>en tus manos.</span></h1>
+                <p class="hero-text">Descubre productos que combinan diseño, potencia y la mejor experiencia
+                    tecnológica.</p><a class="primary-btn" href="#catalogo">Explorar productos <span>→</span></a>
+            </div>
+            <div class="hero-art">
+                <div class="orb"></div>
+                <div class="device chip-hero" aria-hidden="true"></div>
+                <div class="float-card"><span>★</span>
+                    <div><strong>4.9/5</strong><small>por nuestros clientes</small></div>
+                </div>
+            </div>
+        </section>
+        <section class="category-strip">
+            <div><small>EXPLORA POR CATEGORÍA</small>
+                <h2>Encuentra lo que buscas</h2>
+            </div>
+            <div class="category-list" id="categories"></div>
+        </section>
+        <section class="catalog-section" id="catalogo">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SELECCIÓN CURADA</p>
+                    <h2>Productos destacados</h2>
+                </div>
+                <div class="catalog-tools"><label class="search"><span>⌕</span><input id="searchInput"
+                            placeholder="Buscar productos..."></label><select id="sortSelect">
+                        <option value="popular">Más populares</option>
+                        <option value="price-asc">Precio: menor a mayor</option>
+                        <option value="price-desc">Precio: mayor a menor</option>
+                    </select></div>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <div class="loading">Cargando catálogo...</div>
+            </div>
+        </section>
+        <section class="promise" id="nosotros">
+            <div><span class="promise-icon">◈</span><strong>Compra con confianza</strong>
+                <p>Productos seleccionados y soporte para acompañarte.</p>
+            </div>
+            <div><span class="promise-icon">↺</span><strong>Envío seguro</strong>
+                <p>Recibe tus productos donde los necesites.</p>
+            </div>
+            <div><span class="promise-icon">⌁</span><strong>Pago simulado</strong>
+                <p>Checkout académico sin cargos reales.</p>
+            </div>
+        </section>
+    </main>
+    <main id="adminView" class="admin-shell hidden">
+        <aside class="admin-sidebar"><a class="brand" href="#catalogo"><span class="brand-mark chip-mark" aria-hidden="true"></span><span>tek<span
+                        class="accent">nova</span></span></a>
+            <p class="sidebar-label">ADMINISTRACIÓN</p><button class="side-link active" data-admin-tab="dashboard">▦
+                <span>Dashboard</span></button><button class="side-link" data-admin-tab="products">▣
+                <span>Productos</span></button><button class="side-link" data-admin-tab="orders">⌁
+                <span>Pedidos</span></button><button class="side-link" data-admin-tab="users">♙
+                <span>Usuarios</span></button><button class="side-link" data-admin-tab="activities">◷
+                <span>Actividad</span></button>
+            <div class="admin-side-bottom"><button class="side-link" id="backToStore">← <span>Volver a
+                        tienda</span></button><button class="side-link" id="adminLogout">↪ <span>Cerrar
+                        sesión</span></button></div>
+        </aside>
+        <section class="admin-content">
+            <div class="admin-top">
+                <div>
+                    <p class="eyebrow">CENTRO DE CONTROL</p>
+                    <h1 id="adminTitle">Dashboard</h1>
+                </div>
+                <div class="admin-user"><span class="avatar">A</span>
+                    <div><strong id="adminUserName">Administrador</strong><small>Administrador</small></div>
+                </div>
+            </div>
+            <div id="adminPanel"></div>
+        </section>
+    </main>
+    <main id="customerView" class="customer-shell hidden">
+        <section class="customer-card">
+            <div class="customer-heading"><div><p class="eyebrow">MI CUENTA</p><h1 id="customerTitle">Mis pedidos</h1></div><button class="secondary-btn" id="customerBack">← Volver a la tienda</button></div>
+            <div class="customer-tabs"><button class="customer-tab active" data-customer-tab="orders">Mis pedidos</button><button class="customer-tab" data-customer-tab="addresses">Mis direcciones</button></div>
+            <div id="customerPanel"></div>
+        </section>
+    </main>
+    <footer>
+        <div class="brand"><span class="brand-mark chip-mark" aria-hidden="true"></span><span>tek<span class="accent">nova</span></span></div>
+        <span>© 2026 Teknova · Proyecto académico</span><span>Hecho para explorar mejor tecnología.</span>
+    </footer>
+    <aside class="drawer" id="cartDrawer">
+        <div class="drawer-head">
+            <h2>Tu carrito</h2><button id="closeCart">×</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-footer">
+            <div><span>Total estimado</span><strong id="cartTotal">$0.00</strong></div><button class="primary-btn"
+                id="checkoutButton">Comprar</button>
+        </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+    <div class="modal-backdrop" id="authModal">
+        <section class="auth-modal"><button class="modal-close" id="closeAuth">×</button>
+            <div class="auth-brand"><span class="brand-mark chip-mark" aria-hidden="true"></span><b>tek<span class="accent">nova</span></b></div>
+            <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Iniciar sesión</button><button
+                    class="auth-tab" data-auth-tab="register">Crear cuenta</button></div>
+            <form id="loginForm" class="auth-form">
+                <h2>Bienvenido de nuevo</h2>
+                <p>Ingresa a tu cuenta para continuar.</p><label>Correo electrónico<input type="email" name="email"
+                        placeholder="tu@correo.com" required></label><label>Contraseña<input type="password"
+                        name="password" placeholder="••••••••" required></label><button class="primary-btn full"
+                    type="submit">Entrar a Teknova</button>
+            </form>
+            <form id="registerForm" class="auth-form hidden">
+                <h2>Crea tu cuenta</h2>
+                <p>Únete a la comunidad Teknova.</p><label>Nombre completo<input type="text" name="nombre_completo"
+                        placeholder="Tu nombre" required></label><label>Correo electrónico<input type="email"
+                        name="email" placeholder="tu@correo.com" required></label><label>Teléfono<input type="tel"
+                        name="telefono" placeholder="55 1234 5678" required></label><label>Contraseña<input
+                        type="password" name="password" minlength="6" placeholder="Mínimo 6 caracteres"
+                        required></label><button class="primary-btn full" type="submit">Crear cuenta</button>
+            </form>
+            <div class="demo-note">Las cuentas nuevas se registran como clientes.</div>
+        </section>
+    </div>
+    <div class="account-menu hidden" id="accountMenu">
+        <div id="accountInfo"></div><button id="ordersButton">Mis pedidos</button><button id="addressesButton">Mis direcciones</button><button id="adminButton" class="hidden">Panel administrador</button><button id="switchRole" hidden aria-hidden="true" tabindex="-1"></button><button id="logoutButton">Cerrar sesión</button>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop product-detail-backdrop" id="productDetailModal">
+        <section class="product-detail-modal"><button class="modal-close" id="closeProductDetail">×</button><div id="detailContent"></div></section>
+    </div>
+    <style>
+        .chip-mark{width:22px;height:18px;border:2px solid currentColor;border-radius:4px;display:inline-block;position:relative;background:linear-gradient(135deg,#dbe5ff 0 48%,transparent 49%)}.chip-mark:before,.chip-mark:after{content:"";position:absolute;left:3px;right:3px;height:2px;background:currentColor;box-shadow:0 -5px currentColor,0 5px currentColor}.chip-mark:before{top:3px}.chip-mark:after{top:8px;left:-5px;right:auto;width:3px;height:2px;box-shadow:0 -5px currentColor,0 5px currentColor,24px -5px currentColor,24px 0 currentColor,24px 5px currentColor}.chip-hero{font-size:0}.chip-hero:before{content:"";display:block;width:70px;height:70px;border:6px solid #fff;border-radius:14px;background:linear-gradient(135deg,#245cff,#9cb8ff);box-shadow:0 0 0 8px #ffffff22,0 15px 30px #0005}.product-detail-modal{width:min(1000px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:30px;position:relative;box-shadow:0 25px 70px #0004}.product-detail-backdrop{z-index:35}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}.detail-image{height:390px;border-radius:12px;overflow:hidden;background:var(--soft)}.detail-image img{width:100%;height:100%;object-fit:cover}.detail-info>small{color:var(--muted)}.detail-info h1{font:700 38px 'Space Grotesk';letter-spacing:-1.5px;margin:8px 0 12px}.detail-info p{color:var(--muted);line-height:1.6}.detail-price{display:block;font:700 30px 'Space Grotesk';margin:20px 0 3px}.detail-stock{display:block;color:#16835b;font-size:12px;margin-bottom:20px}.detail-info h3{font-size:15px}.variant-list{display:grid;gap:8px;margin-bottom:18px}.variant-option{border:1px solid var(--line);background:#fff;text-align:left;border-radius:8px;padding:11px;cursor:pointer;display:grid;gap:4px}.variant-option.active{border-color:var(--blue);background:#f3f6ff}.variant-option small{color:var(--muted);font-size:11px}.detail-specs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.detail-specs span{border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:3px;font-size:11px}.detail-specs b{color:var(--muted);font-size:10px;text-transform:capitalize}.reviews-section{border-top:1px solid var(--line);margin-top:30px;padding-top:25px}.reviews-section h2{font-size:25px}.reviews-list{display:grid;gap:10px;margin:18px 0 24px}.review-card{border:1px solid var(--line);border-radius:9px;padding:14px}.review-card div{display:flex;justify-content:space-between}.review-card strong{color:#efa600;letter-spacing:1px}.review-card small{color:var(--muted);font-size:11px}.review-card p{margin:10px 0 0;font-size:13px}.review-form{border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px}.review-form h3{margin:0}.review-form select,.review-form textarea{border:1px solid var(--line);border-radius:7px;padding:10px}.review-form textarea{min-height:80px;resize:vertical}.review-empty{color:var(--muted);padding:15px 0}
+        .customer-shell{min-height:calc(100vh - 76px);background:#f5f7fb;padding:42px clamp(20px,8vw,120px)}
+        .customer-card{max-width:1000px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+        .customer-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.customer-heading h1{font:700 34px 'Space Grotesk';margin:0}
+        .customer-tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:24px}.customer-tab{border:0;background:none;padding:0 0 12px;color:var(--muted);cursor:pointer}.customer-tab.active{color:var(--blue);border-bottom:2px solid var(--blue);font-weight:700}
+        .secondary-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:11px 15px;cursor:pointer}.secondary-btn:hover{border-color:var(--blue);color:var(--blue)}
+        .customer-order,.address-card{border:1px solid var(--line);border-radius:10px;padding:17px;margin-bottom:12px;display:grid;gap:8px}.customer-order>div:first-child{display:flex;justify-content:space-between;gap:15px}.customer-order small,.customer-order span,.address-card span,.address-card small{color:var(--muted);font-size:12px}.customer-order b{font-size:20px}.order-address{font-size:13px}.order-lines{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.customer-empty{padding:45px;text-align:center;color:var(--muted)}
+        .address-form{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}.address-form h2,.checkout-layout h2{font-size:23px;margin:0 0 16px}.address-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}.address-fields input{border:1px solid var(--line);border-radius:7px;padding:11px}.address-fields label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+        .checkout-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:35px}.checkout-lines{display:grid;gap:9px;margin:0 0 28px}.checkout-line{border:1px solid var(--line);border-radius:9px;padding:13px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px}.checkout-line div{display:grid;gap:4px}.checkout-line small{color:var(--muted);font-size:11px}.checkout-line b{font-size:14px}.remove-checkout-item{border:0;background:none;color:#a0a4ad;font-size:22px;cursor:pointer}.remove-checkout-item:hover{color:#d44}.checkout-addresses{display:grid;gap:10px;margin-bottom:18px}.address-option{border:1px solid var(--line);border-radius:9px;padding:14px;display:flex;gap:10px;cursor:pointer}.address-option:has(input:checked){border-color:var(--blue);background:#f3f6ff}.address-option span{display:grid;gap:5px}.address-option small{color:var(--muted);font-size:12px}.checkout-summary{border:1px solid var(--line);border-radius:10px;padding:20px;height:max-content;display:grid;gap:12px}.checkout-summary h2{font-size:22px}.checkout-total{font:700 32px 'Space Grotesk'}.checkout-summary small{color:var(--muted)}.checkout-summary .primary-btn{justify-content:center;margin-top:12px}
+        @media(max-width:700px){.customer-shell{padding:20px 12px}.customer-card{padding:20px}.customer-heading{align-items:flex-start;flex-direction:column}.customer-heading h1{font-size:28px}.address-fields,.checkout-layout,.detail-layout{grid-template-columns:1fr}.detail-image{height:280px}.detail-info h1{font-size:30px}}
+    </style>
+    <style>
+        .admin-metric-grid{margin-top:24px}.admin-metric{min-height:150px;padding:28px}.admin-metric strong{font-size:38px}.admin-metric span{color:var(--muted);font-size:11px}.admin-list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.admin-product-list{display:grid;gap:14px}.admin-product-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;max-width:920px}.admin-product-main{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.admin-product-main h3{font:700 21px 'Space Grotesk';margin:0 0 7px}.admin-product-main p{color:var(--muted);font-size:12px;margin:0 0 8px}.admin-product-main small{color:var(--muted);font-size:11px}.admin-product-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.danger-btn{border:1px solid #f0c6c6;background:#fff;color:#c34646;border-radius:7px;padding:9px 11px;font-size:11px;cursor:pointer}.danger-btn:hover{background:#fff2f2}.admin-variants{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.admin-variant-card{border:1px solid var(--line);border-radius:9px;padding:14px;display:grid;gap:12px}.admin-variant-card h4{margin:0;font-size:14px}.admin-variant-card p{font-size:12px;color:var(--muted)}.variant-specs{display:flex;gap:6px;flex-wrap:wrap}.variant-specs span{background:#f5f7fb;border-radius:5px;padding:5px 7px;font-size:10px}.variant-specs b{color:var(--muted);margin-right:4px}.variant-reviews{border-top:1px solid var(--line);padding-top:8px;font-size:11px;color:var(--muted)}.activity-list{display:grid;gap:10px;margin-top:18px}.activity-card{border:1px solid var(--line);border-radius:9px;padding:14px}.activity-card p{margin:5px 0;color:var(--muted);font-size:12px}.activity-card small{font-size:10px;color:var(--muted)}
+    </style>
+    <style>
+        .admin-product-card{max-width:none;width:100%;padding:26px}.admin-product-main{min-height:90px}.admin-variants{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding-top:20px}.variant-add-button{grid-column:1/-1;width:max-content}.variant-image-wrap{height:150px;border-radius:8px;overflow:hidden;background:#f5f7fb;display:grid;place-items:center}.variant-admin-image{width:100%;height:100%;object-fit:cover}.variant-image-placeholder{color:var(--muted);font-size:12px}.admin-editor{max-width:900px}.admin-editor h2{margin:22px 0}.admin-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:20px}.admin-form-grid label{display:grid;gap:7px;font-size:12px;font-weight:600}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{border:1px solid var(--line);border-radius:7px;padding:11px;font:inherit;font-size:13px}.admin-form-grid textarea{min-height:100px;resize:vertical}.full-field{grid-column:1/-1}@media(max-width:700px){.admin-form-grid{grid-template-columns:1fr}.full-field{grid-column:auto}.admin-product-main{flex-direction:column}.admin-product-actions{justify-content:flex-start}}
+    </style>
+    <style>
+        .icon-action{width:34px!important;height:34px;padding:0!important;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:16px;cursor:pointer;line-height:1}.icon-action:hover{border-color:var(--blue);color:var(--blue);background:#f3f6ff}.admin-product-actions .icon-action[data-delete-product],.admin-product-actions .icon-action[data-delete-variant],.icon-action[data-delete-user],.icon-action[data-delete-address]{color:#bd4a4a}.icon-action:disabled{opacity:.55;cursor:not-allowed;background:#f7f7f8;border-color:var(--line);color:var(--muted)!important}.spec-editor{display:grid;gap:10px}.spec-editor-rows{display:grid;gap:8px}.spec-editor-row{display:grid;grid-template-columns:1fr 1fr 34px;gap:8px;align-items:center}.spec-editor-row input{min-width:0}.admin-confirm-overlay{position:fixed;inset:0;background:rgba(15,23,42,.48);display:grid;place-items:center;padding:20px;z-index:1000}.admin-confirm-card{width:min(420px,100%);background:#fff;border-radius:16px;padding:28px;box-shadow:0 22px 60px rgba(15,23,42,.25);text-align:center}.admin-confirm-card h3{margin:12px 0 8px}.admin-confirm-card p{margin:0;color:var(--muted);line-height:1.5}.confirm-icon{width:48px;height:48px;margin:auto;border-radius:50%;display:grid;place-items:center;background:#fff3e8;color:#c65c21;font-weight:800;font-size:24px}.admin-confirm-actions{display:flex;justify-content:center;gap:10px;margin-top:22px}@media(max-width:700px){.spec-editor-row{grid-template-columns:1fr 1fr 34px}.admin-confirm-actions{flex-direction:column}.admin-confirm-actions button{width:100%}}
+    </style>
+    <style>
+        /* Layout del panel: el sidebar conserva su posición y sólo desplaza el contenido. */
+        .admin-shell{height:calc(100vh - 76px);min-height:0;overflow:hidden}
+        .admin-sidebar{position:sticky;top:76px;height:calc(100vh - 76px);flex:0 0 235px;overflow-y:auto}
+        .admin-content{min-width:0;overflow-y:auto;overflow-x:hidden}
+        @media(max-width:700px){
+            .topbar{height:auto;min-height:64px;padding:12px 14px;gap:10px;flex-wrap:wrap}
+            .topbar nav{display:none}.header-actions{gap:6px;margin-left:auto}.icon-btn{display:none}.account-btn{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cart-btn{padding:10px 11px}
+            .hero{min-height:0;padding:55px 20px 35px;display:block}.hero-copy{width:100%;padding:0}.hero h1{font-size:clamp(42px,13vw,60px);letter-spacing:-2px}.hero-text{font-size:15px}.hero-art{display:none}
+            .category-strip,.catalog-section{padding:38px 20px}.category-strip{display:block}.category-list{justify-content:flex-start;margin-top:20px}.section-heading{display:block}.section-heading h2{font-size:27px}.catalog-tools{display:grid;grid-template-columns:1fr;margin-top:20px}.search input{width:100%}.catalog-tools select{height:40px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-img{height:150px}.product-info{padding:12px}.product-info h3{font-size:14px}.product-info small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.product-meta{gap:4px;align-items:flex-start;flex-direction:column}.add-btn{padding:9px 5px;margin-top:12px}.promise{margin:0 20px 40px;padding:24px 20px;grid-template-columns:1fr;gap:20px}.promise>div{grid-template-columns:30px 1fr}footer{padding:25px 20px;display:grid;gap:12px}
+            .admin-shell{height:calc(100vh - 64px)}.admin-sidebar{position:sticky;top:64px;height:calc(100vh - 64px);flex-basis:66px}.admin-content{padding:24px 14px}.admin-top{margin-bottom:24px}.admin-top h1{font-size:25px}.metric-grid{gap:9px}.metric-card{padding:15px}.metric-card strong{font-size:22px}.admin-card{padding:16px}.admin-card-head,.admin-list-head{align-items:flex-start;gap:12px;flex-direction:column}.admin-card-head h2{font-size:21px}.table-row{gap:10px}.admin-product-card{padding:16px}.admin-variants{grid-template-columns:1fr}.variant-add-button{width:100%}
+            .drawer{padding:20px;width:min(390px,100%)}.customer-card{padding:18px}.checkout-line{grid-template-columns:1fr auto}.checkout-line .remove-checkout-item{grid-column:2;grid-row:1}.customer-heading .secondary-btn{width:100%}
+        }
+        @media(max-width:390px){.brand{font-size:16px}.account-btn{max-width:85px;font-size:11px}.cart-btn{font-size:11px}.product-grid{grid-template-columns:1fr}.product-img{height:210px}.metric-grid{grid-template-columns:1fr}.admin-sidebar{padding-left:8px;padding-right:8px}}
+    </style>
+    <style>
+        /* Los scrollbars quedan contenidos dentro de sus bordes redondeados. */
+        .modal-backdrop{overflow:hidden}
+        .auth-modal,.product-detail-modal{max-height:calc(100dvh - 40px);overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable both-edges;overscroll-behavior:contain}
+        .drawer{overflow:hidden auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+        .admin-card,.admin-product-card,.customer-card{overflow:hidden}
+        .admin-table{overflow-x:auto;overflow-y:hidden;scrollbar-gutter:stable;overscroll-behavior-x:contain}
+        .product-detail-modal::-webkit-scrollbar,.auth-modal::-webkit-scrollbar,.drawer::-webkit-scrollbar,.admin-table::-webkit-scrollbar{width:9px;height:9px}
+        .product-detail-modal::-webkit-scrollbar-track,.auth-modal::-webkit-scrollbar-track,.drawer::-webkit-scrollbar-track,.admin-table::-webkit-scrollbar-track{background:transparent}
+        .product-detail-modal::-webkit-scrollbar-thumb,.auth-modal::-webkit-scrollbar-thumb,.drawer::-webkit-scrollbar-thumb,.admin-table::-webkit-scrollbar-thumb{background:#cbd2df;border:2px solid transparent;background-clip:padding-box;border-radius:99px}
+        .product-detail-modal,.auth-modal,.drawer,.admin-table{scrollbar-color:#cbd2df transparent;scrollbar-width:thin}
+        @media(max-width:700px){
+            .modal-backdrop{padding:12px}
+            .product-detail-modal,.auth-modal{max-height:calc(100dvh - 24px);padding:20px}
+            .admin-table{max-width:100%;}
+        }
+        .customer-order{padding:0;overflow:hidden}.customer-order summary{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:15px;padding:17px;cursor:pointer;list-style:none}.customer-order summary::-webkit-details-marker{display:none}.customer-order summary:before{content:'＋';color:var(--blue);font-size:18px}.customer-order[open] summary:before{content:'−'}.customer-order summary>span:first-of-type{display:grid;gap:5px}.customer-order summary small{display:block;color:var(--muted);font-size:12px}.customer-order summary b{font-size:20px}.customer-order .order-address{padding:0 17px 15px}.order-products{border-top:1px solid var(--line);padding:10px 17px 17px;display:grid;gap:8px}.order-product{display:grid;grid-template-columns:52px minmax(0,1fr) 55px 85px 95px;align-items:center;gap:12px;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:12px}.order-product img{width:52px;height:52px;object-fit:cover;border-radius:6px;background:var(--soft)}.order-product div{display:grid;gap:4px;min-width:0}.order-product div strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.order-product small{color:var(--muted);font-size:11px}.order-product>span{text-align:center;color:var(--muted)}.order-product>b{text-align:right}.address-card{display:flex;justify-content:space-between;align-items:center;gap:15px}.address-card>div:first-child{display:grid;gap:8px}.address-actions,.address-form-actions{display:flex;gap:8px;flex-wrap:wrap}.danger-btn:disabled{opacity:.55;cursor:not-allowed;background:#f7f7f8;border-color:var(--line);color:var(--muted)}
+        .address-fields label:not(.address-checkbox){display:grid;gap:7px;color:var(--ink);font-size:12px;font-weight:600}.address-fields label:not(.address-checkbox) input{width:100%}.address-fields .address-checkbox{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:400}
+        @media(max-width:700px){.customer-order summary{grid-template-columns:1fr auto;gap:8px}.customer-order summary .status{grid-column:1}.customer-order summary b{grid-column:2;grid-row:1 / span 2}.order-product{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.order-product img{width:46px;height:46px}.order-product>span:nth-of-type(1){grid-column:2}.order-product>span:nth-of-type(2){display:none}.order-product>b{grid-column:3;grid-row:1 / span 2}.address-card{align-items:flex-start;flex-direction:column}.address-actions{width:100%}.address-actions button{flex:0 0 34px}}
+        .customer-order{border:1px solid #dfe3eb;background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(16,17,23,.04);margin-bottom:14px}.customer-order summary.order-summary{display:grid;grid-template-columns:minmax(180px,1fr) auto auto;align-items:center;gap:24px;padding:20px 22px;list-style:none}.customer-order summary.order-summary:before{display:none}.order-summary-main{display:grid;gap:4px}.order-kicker{color:var(--blue);font-size:10px;font-weight:700;letter-spacing:1.5px}.order-summary-main strong{font:700 20px 'Space Grotesk'}.order-summary-main small{color:var(--muted);font-size:11px}.order-summary-status{display:grid;justify-items:center;gap:8px}.order-summary-toggle{color:var(--blue);font-size:11px;font-weight:600}.order-summary-toggle span{font-size:15px;margin-left:3px}.customer-order[open] .order-summary-toggle span{display:inline-block;transform:rotate(180deg)}.order-summary-total{display:grid;justify-items:end;gap:3px;min-width:90px}.order-summary-total small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.order-summary-total b{font:700 22px 'Space Grotesk'}.order-body{border-top:1px solid var(--line);padding:18px 22px 22px}.order-address{display:grid;gap:5px;padding:0 0 18px!important}.order-address span{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1px}.order-address strong{font-size:12px;font-weight:500}.order-products{border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden}.order-products-head{display:grid;grid-template-columns:minmax(0,1fr) 80px 90px 100px;gap:12px;padding:11px 13px;background:#f7f8fb;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px}.order-products-head span:not(:first-child){text-align:right}.order-products .order-product{border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 13px;grid-template-columns:52px minmax(0,1fr) 80px 90px 100px}.order-products .order-product>span{text-align:right}.order-products .order-product>b{text-align:right}.order-products .customer-empty{grid-column:1/-1}.order-products .order-product:first-of-type{border-top:0}
+        @media(max-width:700px){.customer-order summary.order-summary{grid-template-columns:1fr auto;gap:12px;padding:17px}.order-summary-status{justify-items:start}.order-summary-total{grid-column:2;grid-row:1 / span 2}.order-body{padding:15px}.order-products-head{grid-template-columns:minmax(0,1fr) 55px 80px;padding:10px}.order-products-head span:nth-child(2){grid-column:2}.order-products-head span:nth-child(3){display:none}.order-products-head span:nth-child(4){grid-column:3}.order-products .order-product{grid-template-columns:45px minmax(0,1fr) 55px 80px;padding:10px;gap:8px}.order-products .order-product img{width:45px;height:45px}.order-products .order-product>span:nth-of-type(1){grid-column:3;grid-row:1}.order-products .order-product>span:nth-of-type(2){display:none}.order-products .order-product>b{grid-column:4;grid-row:1}}
+    </style>
+    <style>
+        .admin-orders-card{max-width:none}.admin-orders-count{color:var(--muted);font-size:12px}.admin-order-list{display:grid;gap:10px}.admin-order{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.admin-order-summary{display:grid;grid-template-columns:1.1fr 1.2fr .8fr auto auto;align-items:center;gap:16px;padding:15px;cursor:pointer;list-style:none}.admin-order-summary::-webkit-details-marker{display:none}.admin-order-id,.admin-order-customer,.admin-order-total{display:grid;gap:4px}.admin-order-id strong{font-size:13px}.admin-order-summary small{color:var(--muted);font-size:10px}.admin-order-customer strong{font-size:12px}.admin-order-total{justify-items:end}.admin-order-total b{font:700 17px 'Space Grotesk'}.admin-order-toggle{color:var(--blue);font-size:11px;font-weight:600;white-space:nowrap}.admin-order[open] .admin-order-toggle span{display:inline-block;transform:rotate(180deg)}.admin-order-body{border-top:1px solid var(--line);padding:15px}.admin-order-address{display:grid;gap:5px;margin-bottom:13px}.admin-order-address small{color:var(--muted);font-size:10px;letter-spacing:.8px}.admin-order-address span{font-size:12px}.admin-order-products{border:1px solid var(--line);border-radius:8px;overflow:hidden}.admin-order-products-head{display:grid;grid-template-columns:minmax(0,1fr) 80px 90px 100px;gap:10px;padding:10px;background:#f7f8fb;color:var(--muted);font-size:10px;text-transform:uppercase}.admin-order-products-head span:not(:first-child){text-align:right}.admin-order-product{display:grid;grid-template-columns:45px minmax(0,1fr) 80px 90px 100px;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line);font-size:12px}.admin-order-product:first-of-type{border-top:0}.admin-order-product img{width:45px;height:45px;object-fit:cover;border-radius:6px;background:var(--soft)}.admin-order-product div{display:grid;gap:3px;min-width:0}.admin-order-product div strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-order-product small{color:var(--muted);font-size:10px}.admin-order-product>span,.admin-order-product>b{text-align:right}.admin-order-product>b{font-size:12px}
+        @media(max-width:700px){.admin-order-summary{grid-template-columns:1fr auto;gap:9px;padding:13px}.admin-order-customer{grid-column:2}.admin-order-total{grid-column:2;grid-row:3;justify-items:start}.admin-order-summary>.status{grid-column:1;grid-row:3}.admin-order-toggle{grid-column:1;grid-row:4}.admin-order-body{padding:10px}.admin-order-products-head{grid-template-columns:minmax(0,1fr) 55px 80px}.admin-order-products-head span:nth-child(3){display:none}.admin-order-products-head span:nth-child(4){grid-column:3}.admin-order-product{grid-template-columns:40px minmax(0,1fr) 55px 80px;gap:7px;padding:8px}.admin-order-product img{width:40px;height:40px}.admin-order-product>span:nth-of-type(1){grid-column:3}.admin-order-product>span:nth-of-type(2){display:none}.admin-order-product>b{grid-column:4;grid-row:1 / span 2}}
+    </style>
+    <script type="module" src="/js/app.js"></script>
+    <script type="module" src="/js/customer.js"></script>
+    <script type="module" src="/js/product-detail.js"></script>
+    <script type="module" src="/js/admin.js?v=5"></script>
+</body>
+
+</html>
