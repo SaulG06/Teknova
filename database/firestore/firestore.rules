@@ -5,6 +5,6 @@ service cloud.firestore {
     match /notificacion/{notificationId} { allow read, update, delete: if request.auth != null && resource.data.id_usuario == request.auth.uid; allow create: if false; }
     match /resena/{reviewId} { allow read: if true; allow create: if request.auth != null && request.resource.data.id_usuario == request.auth.uid; allow update, delete: if request.auth != null && resource.data.id_usuario == request.auth.uid; }
     match /detalle_producto/{productId} { allow read: if true; allow write: if false; }
-    match /historial_activadad/{activityId} { allow read, write: if false; }
+    match /historial_actividad/{activityId} { allow read, write: if false; }
   }
 }
