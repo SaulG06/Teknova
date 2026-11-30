@@ -83,6 +83,9 @@ async function renderProductManagerSafe() {
   document.querySelectorAll('[data-variant-image]').forEach((image) => image.addEventListener('error', () => { image.remove(); }));
 }
 
+// Todas las acciones antiguas que aún llaman renderProductManager usan el render seguro.
+renderProductManager = renderProductManagerSafe;
+
 async function renderAdminModule(tab = 'dashboard') { currentTab = tab; try { if (tab === 'products') await renderProductManagerSafe(); else if (tab === 'orders') await renderOrders(); else if (tab === 'users') await renderUsers(); else if (tab === 'activities') await renderActivities(); else await renderDashboard(); } catch (error) { $('#adminPanel').innerHTML = `<div class="customer-empty">${error.message}</div>`; } }
 
 window.renderAdminModule = renderAdminModule;
